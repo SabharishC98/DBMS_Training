@@ -1,0 +1,1042 @@
+DBMS:
+data - raw info (un-organised, un-processed)
+
+types:
+1.centralised - multiple users - college mgmt.
+2.distributed - multiple db. multiple user amazon
+3.personal - contact
+4.end user - diff user with diff purpose - g sheets
+5.commercial - pay and access - Gmail, cloud
+6.relational
+7.cloud
+8.object oriented
+9.graph
+
+ACID properties:
+Atomicity - no partial transaction is allowed
+Consistency -
+Isolation
+Durability
+
+Normalization
+process of organizing data to avoid any data duplication and redundancy
+1-NF: each cell will have one value
+2-NF:
+to achieve 2-nf,
+*table should be in 1-nf
+*remove partial dependency
+table=>
+ 
+salutation 	name    	address      	movies
+mr	   	Samuel  	7th street   	unstoppable
+mr	   	Samuel  	7th street   	speed
+ms	   	sylvia  	9th street   	avatar
+ms	   	sylvia  	9th street  	cars
+ms	   	sylvia  	15th street   	avengers
+
+
+
+id	salutation	name	address
+1
+	Mr	Samuel	7th street
+2	Ms	Sylvia	9th street
+3	ms	sylvia	15th street
+
+
+NOTE: towards achieving normalization
+1.bring the table to 1-nf
+2.from there move to 2-nf if still redundancy there move to 3-nf
+
+salutation id	salutation
+1	Mr.
+2	Ms.
+3	dr.
+
+4-nf:
+divide your table further where some anomalies present means can have more than one candidate key
+
+
+
+Keys:
+1.Candidate- set of keys used to uniquely identify, a table can have many candidate keys, it can be selected as a primary key
+2.super- similar to primary but allows null
+3.primary- unique,not null
+4.unique-similar to primary but allows null
+5.alternate
+6.foreign
+7.composite
+
+constraint keyword:
+to add constraints to the fields there are two ways
+1.inline constraints
+2. without using constraint keyword
+
+NOTE:
+while using inline constraint  additional will be added for the field this will be useful for certain operations
+
+
+create db college
+create table student id, name, email, phone, Aadhar no., roll no., course_id
+primary, candidate, super, alternate, unique, foreign, composite
+
+enrollment table
+course_id,student_id,date
+
+course table
+course_id, course_name
+
+
+
+create table student(
+student_id int primary key,
+name varchar(30),
+email varchar(30) unique,
+phone varchar(15) unique,
+aadhar_no varchar(12) unique,
+roll_no varchar(15) unique,
+course_id varchar(10),
+FOREIGN KEY (course_id) REFERENCES course(course_id)
+);
+
+
+
+create table course(
+course_id varchar(15) primary key,
+course_name varchar(30) unique
+);
+
+
+
+CREATE TABLE enrollment(
+    course_id VARCHAR(15),
+    student_id INT,
+    enroll_date DATE,
+    PRIMARY KEY (course_id, student_id),
+    FOREIGN KEY (course_id) REFERENCES course(course_id),
+    FOREIGN KEY (student_id) REFERENCES student(student_id)
+);
+
+1nf
+Customer ID	Customer Name	Purchased Products
+101	John Doe	Laptop, Mouse
+102	Jane Smith	Tablet
+103	Alice Brown	Keyboard, Monitor, Pen
+
+
+Customer ID	Customer Name	Product
+101	John Doe	Laptop
+101	John Doe	Mouse
+102	Jane Smith	Tablet
+103	Alice Brown	Keyboard
+103	Alice Brown	Monitor
+103	Alice Brown	Pen
+
+
+2nf
+Order ID	Customer ID	Customer Name	Product
+201	101	John Doe	Laptop
+202	101	John Doe	Mouse
+203	102	Jane Smith	Tablet
+
+Order ID	Customer ID	Product
+201	101	Laptop
+202	101	Mouse
+203	102	Tablet
+
+
+Customer ID	Customer Name
+101	John Doe
+102	Jane Smith
+
+
+
+Order ID	Customer ID	Product	Supplier
+201	101	Laptop	HP
+202	101	Mouse	Logitech
+203	102	Tablet	Apple
+
+Orders Table:
+
+Order ID	Customer ID	Product ID
+201	101	301
+202	101	302
+203	102	303
+
+Products Table:
+
+Product ID	Product Name	Supplier ID
+301	Laptop	401
+302	Mouse	402
+303	Tablet	403
+
+
+Suppliers Table:
+
+Supplier ID	Supplier Name
+401	HP
+402	Logitech
+403	Apple
+
+
+StudentID	Course	Instructor
+1	Math	Dr. Smith
+2	Math	Dr. Smith
+3	History	Dr. Jones
+4	History	Dr. Jones
+
+StudentID	Course
+1	Math
+2	Math
+3	History
+4	History
+
+Course	Instructor
+Math	Dr. Smith
+History	Dr. Jones
+
+
+course
+course_id	course_name
+C101	Database Systems
+C102	Operating Systems
+C103	Computer Networks
+C104	Data Structures
+C105	Machine Learning
+student
+student_id	name	course_id
+1	Rahul	C101
+2	Priya	C102
+3	Arjun	C103
+4	Sneha	C104
+5	Kiran	C105
+enrollment
+course_id	student_id	enroll_date
+C101	1	2026-03-01
+C102	2	2026-03-02
+C103	3	2026-03-03
+C104	4	2026-03-04
+C105	5	2026-03-05
+
+
+find students who are not enrolled in any course (select,where)
+retrieve student whose course_id does not exist in the course table
+find students who are enrolled in more than one course
+list out students whose roll number is the smallest in their course
+find students who enrolled before 30th dec 2020
+
+
+create table student(
+student_id int primary key,
+name varchar(30),
+email varchar(30) unique,
+phone varchar(15) unique,
+aadhar_no varchar(12) unique,
+roll_no varchar(15) unique,
+course_id varchar(10),
+FOREIGN KEY (course_id) REFERENCES course(course_id)
+);
+
+
+
+create table course(
+course_id varchar(15) primary key,
+course_name varchar(30) unique
+);
+
+
+
+CREATE TABLE enrollment(
+    course_id VARCHAR(15),
+    student_id INT,
+    enroll_date DATE,
+    PRIMARY KEY (course_id, student_id),
+    FOREIGN KEY (course_id) REFERENCES course(course_id),
+    FOREIGN KEY (student_id) REFERENCES student(student_id)
+);
+
+
+create table sales
+sales_id,sales_person,region,product,amount,sale_date
+add 12 records having multiple regions (dup allowed for salesperson and region and product and date)
+product: lap,tablet,pc region: north,east,south,west
+
+
+
+select sales_person,sum(amount) as total_sales
+from sales group by sales_person;
+
+select region,count(*) as total_sales
+from sales group by region;
+
+select sales_person,sum(amount) as total from sales
+group by sales_person having sum(amount)>2000;
+
+select region,avg(amount) as average from sales
+group by region having avg(amount)>1000;
+
+INSERT INTO sales VALUES
+(1,'sanjay','laptop','north',45000,'2024-01-10'),
+(2,'shreyas','tablet','east',22000,'2024-01-11'),
+(3,'santosh','pc','south',60000,'2024-01-12'),
+(4,'saran','laptop','west',47000,'2024-01-13'),
+(5,'udhay','tablet','north',20000,'2024-01-14'),
+(6,'sarvesh','pc','east',65000,'2024-01-15'),
+(7,'sanjay','laptop','south',48000,'2024-01-16'),
+(8,'shreyas','tablet','west',21000,'2024-01-17'),
+(9,'santosh','pc','north',62000,'2024-01-18'),
+(10,'saran','laptop','east',46000,'2024-01-19'),
+(11,'udhay','tablet','south',23000,'2024-01-20'),
+(12,'sarvesh','pc','west',67000,'2024-01-21');
+
+
+1.select sales_person, sum(amount) from sales where
+EXTRACT(MONTH FROM sale_date) = 1
+group by sales_person having sum(amount)>50000;
+
+
+2.select region, max(amount) from sales
+group by region having max(amount)<65000;
+
+
+3.select product, avg(amount) from sales
+group by product having max(amount)>(select avg(amount) from sales);
+
+
+4.select sales_person,count(distinct product) from sales
+group by sales_person having count(distinct product)>1;
+
+
+5.select region from sales s
+where s.product='laptop'
+group by region having count(product)>(
+select count(product) from sales where product='pc' and region=s.region);
+
+
+6.select sales_person from sales group by sales_person
+having min(amount)>50000;
+
+
+7.select product,sum(amount) from sales
+group by product having sum(amount)/0.4>(select sum(amount) from sales)
+
+
+8.select region, count(*) from sales where
+EXTRACT(MONTH FROM sale_date) = 1
+group by region having count(*)>2;
+
+
+9.select sales_person, avg(amount) from sales
+group by sales_person having avg(amount) between 40000 and 100000;
+
+
+10.select region, sum(amount) from sales
+group by region having sum(amount)>100000 and max(amount)>65000;
+
+
+sal_id | salesperson  | region    | product  | amount | sale_date  |
++--------+-------------+-----------+----------+--------+------------+
+|   1    | Alice        | North     | Laptop   |  1200  | 2024-01-05 |
+|   2    | Bob          | South     | Phone    |   800  | 2024-01-10 |
+|   3    | Alice        | North     | Phone    |   750  | 2024-01-15 |
+|   4    | Charlie      | East      | Laptop   |  1500  | 2024-02-01 |
+|   5    | Bob          | South     | Tablet   |   600  | 2024-02-05 |
+|   6    | Alice        | North     | Tablet   |   450  | 2024-02-10 |
+|   7    | Charlie      | East      | Phone    |   900  | 2024-02-18 |
+|   8    | Diana        | West      | Laptop   |  1800  | 2024-03-01 |
+|   9    | Bob          | South     | Laptop   |  1100  | 2024-03-05 |
+|  10    | Diana        | West      | Phone    |   700  | 2024-03-12 |
+|  11    | Charlie      | East      | Tablet   |   500  | 2024-03-20 |
+|  12    | Diana        | West      | Tablet   |   650  | 2024-03-25 |
+	
+
+
+
+
+hash join algo in dbms
+this is used for large datasets which is unsorted
+this uses hashing to efficiently match rows from two tables based on common attributes a specially useful for largest dataset
+this works in two phases
+1.build phase - the smaller table will be scanned and a hash table is created on its join attribute values
+2.probe phase - the larger table will be scanned and for each row the same hash function is applied to find matching rows in the hash table
+
+
+student-stuid,name,courseid
+course-courseid,coursename
+1 arun 101
+2 kavya 102
+3 selvi 103
+
+101 cs
+102 mech
+103 civil
+
+
+select s.name,c.c_name from student s join course c on c.c_id=s.c_id;
+
+NOTE:
+1.engine builds a hash table of course (c_id)
+2.then probs it with student (c_id)
+3.this works out faster when tables are largest and unsorted
+
+
+Merge join:
+sorted
+
+select s.name,c.c_name from student s join course c on c.c_id=s.c_id order by s.c_id desc;
+
+NOTE:
+1.engine walks through both sorted list parallelly
+2.merging matches as it goes
+3.fastest when data is already ordered
+
+
+task: movie booking system
+customers-(c_id,c_name,city)
+movies-(m_id,m_title,language)
+bookings-(b_id,c_id,m_id,seats)
+
+1.list all c with the movies they booked
+2.show only c who booked more than 2 seats for any movie
+3.display the total seats booked per movie,sorted in desc
+4.find c who booked movies in their own city
+
+INSERT INTO customers VALUES (1,'Sanjay','Chennai');
+INSERT INTO customers VALUES (2,'Shreyas','Coimbatore');
+INSERT INTO customers VALUES (3,'Santosh','Madurai');
+INSERT INTO customers VALUES (4,'Saran','Salem');
+INSERT INTO customers VALUES (5,'Udhay','Erode');
+INSERT INTO customers VALUES (6,'Sarvesh','Trichy');
+INSERT INTO customers VALUES (7,'Arun','Chennai');
+INSERT INTO customers VALUES (8,'Vignesh','Coimbatore');
+INSERT INTO customers VALUES (9,'Karthik','Madurai');
+INSERT INTO customers VALUES (10,'Praveen','Salem');
+INSERT INTO customers VALUES (11,'Rahul','Erode');
+INSERT INTO customers VALUES (12,'Dinesh','Trichy');
+
+
+INSERT INTO movies VALUES (101,'Leo','Tamil');
+INSERT INTO movies VALUES (102,'Jailer','Tamil');
+INSERT INTO movies VALUES (103,'Vikram','Tamil');
+INSERT INTO movies VALUES (104,'KGF 2','Kannada');
+INSERT INTO movies VALUES (105,'Pushpa','Telugu');
+INSERT INTO movies VALUES (106,'RRR','Telugu');
+INSERT INTO movies VALUES (107,'Master','Tamil');
+INSERT INTO movies VALUES (108,'Baahubali','Telugu');
+INSERT INTO movies VALUES (109,'Drishyam','Malayalam');
+INSERT INTO movies VALUES (110,'Kantara','Kannada');
+
+
+INSERT INTO bookings VALUES (1,1,101,3);
+INSERT INTO bookings VALUES (2,2,102,2);
+INSERT INTO bookings VALUES (3,3,103,4);
+INSERT INTO bookings VALUES (4,4,104,1);
+INSERT INTO bookings VALUES (5,5,105,5);
+INSERT INTO bookings VALUES (6,6,106,2);
+INSERT INTO bookings VALUES (7,7,107,3);
+INSERT INTO bookings VALUES (8,8,108,1);
+INSERT INTO bookings VALUES (9,9,109,4);
+INSERT INTO bookings VALUES (10,10,110,2);
+INSERT INTO bookings VALUES (11,11,101,3);
+INSERT INTO bookings VALUES (12,12,102,1);
+INSERT INTO bookings VALUES (13,3,105,2);
+INSERT INTO bookings VALUES (14,2,107,3);
+INSERT INTO bookings VALUES (15,6,108,4);
+
+1. select c.c_name,m.m_title from customers c join bookings b on b.c_id=c.c_id join movies m on m.m_id=b.m_id;
+
+
+2. select c.c_name,b.seats from customers c join bookings b on b.c_id=c.c_id where b.seats>2;
+
+
+3. select m.m_title, sum(b.seats) from movies m join bookings b on b.m_id=m.m_id group by m.m_title order by sum(b.seats) desc;
+
+4.select c.c_name from customers c join bookings b on c.c_id=b.c_id join movies m on m.language=c.city;
+
+
+
+a-b left
+b-a right
+a union b full outer
+a intersection b inner
+
+students-s_id,s_name
+courses-c_id,c_name
+
+
+
+1. Write a SQL query to display all movies directed by "Shankar" from the movies table.
+
+2. Write a SQL query to find movies where actor_1_name is "Vijay" and the genre contains "Action".
+
+3. Write a SQL query to display all movies sorted by movie_title in ascending order.
+
+4. Given a table ratings(movie_id, rating), write a SQL query to find the average rating for each movie.
+
+5. Given a table ratings(movie_id, rating), write a SQL query to find movies whose average rating is greater than 4.
+
+6. Given tables movies(movie_id, movie_title, director_name) and ratings(movie_id, rating), write a SQL query to display movie title and rating using INNER JOIN.
+
+7. Given tables movies(movie_id, movie_title) and boxoffice(movie_id, collection), write a SQL query to display all movies and their box office collection using LEFT JOIN.
+
+8. Given tables movies(movie_id, movie_title) and awards(movie_id, award_name), write a SQL query to display all awards and the corresponding movie names using RIGHT JOIN.
+
+9. Given tables movies(movie_id, movie_title) and reviews(movie_id, review_text), write a SQL query to display all movies and reviews using FULL OUTER JOIN.
+
+10. Given a table ratings(movie_id, rating), write a SQL query to calculate the average rating per movie, show only movies with average rating greater than 3, and sort the results by average rating in descending order.
+
+
+
+SELECT *
+FROM movies
+WHERE director_name = 'Shankar';
+
+
+SELECT *
+FROM movies
+WHERE actor_1_name = 'Vijay'
+AND genres LIKE '%Action%';
+
+
+SELECT *
+FROM movies
+ORDER BY movie_title ASC;
+
+
+SELECT movie_id, AVG(rating) AS average_rating
+FROM ratings
+GROUP BY movie_id;
+
+
+SELECT movie_id, AVG(rating) AS average_rating
+FROM ratings
+GROUP BY movie_id
+HAVING AVG(rating) > 4;
+
+
+SELECT m.movie_title, r.rating
+FROM movies m
+INNER JOIN ratings r
+ON m.movie_id = r.movie_id;
+
+
+SELECT m.movie_title, b.collection
+FROM movies m
+LEFT JOIN boxoffice b
+ON m.movie_id = b.movie_id;
+
+
+SELECT m.movie_title, a.award_name
+FROM movies m
+RIGHT JOIN awards a
+ON m.movie_id = a.movie_id;
+
+
+SELECT m.movie_title, r.review_text
+FROM movies m
+FULL OUTER JOIN reviews r
+ON m.movie_id = r.movie_id;
+
+
+SELECT movie_id, AVG(rating) AS average_rating
+FROM ratings
+GROUP BY movie_id
+HAVING AVG(rating) > 3
+ORDER BY average_rating DESC;
+
+
+
+Library Management System:
+
+CREATE TABLE Books (
+    BookID INT PRIMARY KEY,
+    Title VARCHAR(100),
+    Author VARCHAR(100),
+    Genre VARCHAR(50),
+    AvailableCopies INT
+);
+
+CREATE TABLE Members (
+    MemberID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    JoinDate DATE
+);
+
+CREATE TABLE IssuedBooks (
+    IssueID INT PRIMARY KEY,
+    BookID INT,
+    MemberID INT,
+    IssueDate DATE,
+    ReturnDate DATE,
+    FOREIGN KEY (BookID) REFERENCES Books(BookID),
+    FOREIGN KEY (MemberID) REFERENCES Members(MemberID)
+);
+
+-- 2. Sample Records
+INSERT INTO Books VALUES
+(1, 'The Alchemist', 'Paulo Coelho', 'Fiction', 5),
+(2, 'Clean Code', 'Robert Martin', 'Programming', 3),
+(3, 'DBMS Concepts', 'Korth', 'Education', 2);
+
+INSERT INTO Members VALUES
+(101, 'Alice', '2024-01-10'),
+(102, 'Bob', '2024-02-15'),
+(103, 'Charlie', '2024-02-15');
+
+INSERT INTO IssuedBooks VALUES
+(1001, 1, 101, '2024-03-01', NULL),
+(1002, 2, 102, '2024-03-05', '2024-03-12');
+
+
+
+-DBMS Coding Task: Library Management System
+
+1. Create the following tables:
+  a) Books(BookID, Title, Author, Genre, AvailableCopies)
+--    b) Members(MemberID, Name, JoinDate)
+--    c) IssuedBooks(IssueID, BookID, MemberID, IssueDate, ReturnDate)
+--       - Apply Primary Key and Foreign Key constraints appropriately.
+
+-- 2. Insert sample data:
+--    - At least 3 books
+--    - At least 3 members
+--    - At least 2 issued records
+
+-- 3. Write SQL queries to demonstrate ALL types of joins:
+--    a) INNER JOIN: Show members who issued books with book titles.
+--    b) LEFT JOIN: Show all members and the books they issued (include members with no issued books).
+--    c) RIGHT JOIN: Show all books and the members who issued them (include books never issued).
+--    d) FULL OUTER JOIN: Show all members and all books, whether linked or not.
+--    e) CROSS JOIN: Generate all possible combinations of members and books.
+--    f) SELF JOIN: Find members who joined on the same date.
+
+-- 4. Additional tasks:
+--    - List all books currently issued (ReturnDate IS NULL).
+--    - Find the member who has issued the maximum number of books.
+--    - Update AvailableCopies when a book is issued.
+--    - Delete a member record safely (consider issued records).
+
+SELECT m.Name, b.Title, ib.IssueDate
+FROM IssuedBooks ib
+INNER JOIN Members m
+ON ib.MemberID = m.MemberID
+INNER JOIN Books b
+ON ib.BookID = b.BookID;
+
+
+
+SELECT m.Name, b.Title
+FROM Members m
+LEFT JOIN IssuedBooks ib
+ON m.MemberID = ib.MemberID
+LEFT JOIN Books b
+ON ib.BookID = b.BookID;
+
+
+
+SELECT b.Title, m.Name
+FROM Members m
+RIGHT JOIN IssuedBooks ib
+ON m.MemberID = ib.MemberID
+RIGHT JOIN Books b
+ON ib.BookID = b.BookID;
+
+
+
+SELECT m.Name, b.Title
+FROM Members m
+FULL OUTER JOIN IssuedBooks ib
+ON m.MemberID = ib.MemberID
+FULL OUTER JOIN Books b
+ON ib.BookID = b.BookID
+
+
+
+SELECT m.Name, b.Title
+FROM Members m
+CROSS JOIN Books b;
+
+
+
+SELECT m1.Name AS Member1, m2.Name AS Member2, m1.JoinDate
+FROM Members m1
+JOIN Members m2
+ON m1.JoinDate = m2.JoinDate
+AND m1.MemberID <> m2.MemberID;
+
+
+
+SELECT b.Title, m.Name, ib.IssueDate
+FROM IssuedBooks ib
+JOIN Books b
+ON ib.BookID = b.BookID
+JOIN Members m
+ON ib.MemberID = m.MemberID
+WHERE ib.ReturnDate IS NULL;
+
+
+
+SELECT m.Name, COUNT(ib.BookID) AS TotalBooks
+FROM Members m
+JOIN IssuedBooks ib
+ON m.MemberID = ib.MemberID
+GROUP BY m.Name
+ORDER BY TotalBooks DESC
+LIMIT 1;
+
+
+
+UPDATE Books
+SET AvailableCopies = AvailableCopies - 1
+WHERE BookID = 1;
+
+
+
+DELETE FROM IssuedBooks
+WHERE MemberID = 101;
+DELETE FROM Members
+WHERE MemberID = 101;
+
+
+
+
+SUB QUERIES:
+
+Subquery Practice – Library Example
+
+-- 1. Table Setup
+CREATE TABLE Books (
+    BookID INT PRIMARY KEY,
+    Title VARCHAR(100),
+    Author VARCHAR(100),
+    Genre VARCHAR(50),
+    AvailableCopies INT
+);
+
+CREATE TABLE Members (
+    MemberID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    JoinDate DATE
+);
+
+CREATE TABLE IssuedBooks (
+    IssueID INT PRIMARY KEY,
+    BookID INT,
+    MemberID INT,
+    IssueDate DATE,
+    ReturnDate DATE
+);
+
+-- 2. Sample Data
+INSERT INTO Books VALUES
+(1, 'The Alchemist', 'Paulo Coelho', 'Fiction', 5),
+(2, 'Clean Code', 'Robert Martin', 'Programming', 3),
+(3, 'DBMS Concepts', 'Korth', 'Education', 2),
+(4, 'Algorithms', 'CLRS', 'Education', 4);
+
+INSERT INTO Members VALUES
+(101, 'Alice', '2024-01-10'),
+(102, 'Bob', '2024-02-15'),
+(103, 'Charlie', '2024-02-20');
+
+INSERT INTO IssuedBooks VALUES
+(1001, 1, 101, '2024-03-01', NULL),
+(1002, 2, 102, '2024-03-05', '2024-03-12'),
+(1003, 3, 101, '2024-03-10', NULL);
+
+-- 3. Subquery Tasks + Solutions
+
+-- (a) Single-row Subquery:
+-- Find the book with the maximum available copies.
+SELECT Title, AvailableCopies
+FROM Books
+WHERE AvailableCopies = (SELECT MAX(AvailableCopies) FROM Books);
+
+-- (b) Multi-row Subquery:
+-- Find members who have issued at least one book.
+SELECT Name
+FROM Members
+WHERE MemberID IN (SELECT MemberID FROM IssuedBooks);
+
+-- (c) Correlated Subquery:
+-- Find books that are currently issued (ReturnDate IS NULL).
+SELECT Title
+FROM Books b
+WHERE EXISTS (
+    SELECT 1 FROM IssuedBooks i
+    WHERE i.BookID = b.BookID AND i.ReturnDate IS NULL
+);
+
+-- (d) Nested Subquery:
+-- Find members who issued the book 'DBMS Concepts'.
+SELECT Name
+FROM Members
+WHERE MemberID IN (
+    SELECT MemberID FROM IssuedBooks
+    WHERE BookID = (SELECT BookID FROM Books WHERE Title = 'DBMS Concepts')
+);
+
+-- (e) Subquery with Aggregation:
+-- Find the member who issued the maximum number of books.
+SELECT Name
+FROM Members
+WHERE MemberID = (
+    SELECT MemberID
+    FROM IssuedBooks
+    GROUP BY MemberID
+    ORDER BY COUNT(*) DESC
+    LIMIT 1
+);
+==========================================
+
+FUNCTIONS:
+ DBMS Functions Practice – Library Example
+
+-- 1. Table Setup
+CREATE TABLE Books (
+    BookID INT PRIMARY KEY,
+    Title VARCHAR(100),
+    Author VARCHAR(100),
+    Genre VARCHAR(50),
+    AvailableCopies INT
+);
+
+CREATE TABLE Members (
+    MemberID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    JoinDate DATE
+);
+
+CREATE TABLE IssuedBooks (
+    IssueID INT PRIMARY KEY,
+    BookID INT,
+    MemberID INT,
+    IssueDate DATE,
+    ReturnDate DATE
+);
+
+-- 2. Sample Data
+INSERT INTO Books VALUES
+(1, 'The Alchemist', 'Paulo Coelho', 'Fiction', 5),
+(2, 'Clean Code', 'Robert Martin', 'Programming', 3),
+(3, 'DBMS Concepts', 'Korth', 'Education', 2),
+(4, 'Algorithms', 'CLRS', 'Education', 4);
+
+INSERT INTO Members VALUES
+(101, 'Alice', '2024-01-10'),
+(102, 'Bob', '2024-02-15'),
+(103, 'Charlie', '2024-02-20');
+
+INSERT INTO IssuedBooks VALUES
+(1001, 1, 101, '2024-03-01', NULL),
+(1002, 2, 102, '2024-03-05', '2024-03-12'),
+(1003, 3, 101, '2024-03-10', NULL);
+
+-- 3. Built-in Functions Practice
+
+-- (a) String Functions
+-- Show book titles in uppercase
+SELECT UPPER(Title) AS UpperTitle FROM Books;
+
+-- (b) Date Functions
+-- Show members with year of joining
+SELECT Name, EXTRACT(YEAR FROM JoinDate) AS JoinYear FROM Members;
+
+-- (c) Aggregate Functions
+-- Count total issued books
+SELECT COUNT(*) AS TotalIssued FROM IssuedBooks;
+
+-- (d) Numeric Functions
+-- Show available copies after issuing 1 book (simulate)
+SELECT Title, AvailableCopies, AvailableCopies - 1 AS AfterIssue
+FROM Books;
+
+-- 4. User-Defined Functions (UDF)
+
+-- (a) Function to calculate total books issued by a member
+-- (PostgreSQL syntax)
+CREATE OR REPLACE FUNCTION TotalBooksIssued(mid INT)
+RETURNS INT AS $$
+DECLARE total INT;
+BEGIN
+    SELECT COUNT(*) INTO total
+    FROM IssuedBooks
+    WHERE MemberID = mid;
+    RETURN total;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Usage:
+SELECT Name, TotalBooksIssued(MemberID) AS BooksIssued
+FROM Members;
+
+-- (b) Function to check if a book is currently issued
+CREATE OR REPLACE FUNCTION IsBookIssued(bid INT)
+RETURNS BOOLEAN AS $$
+DECLARE status BOOLEAN;
+BEGIN
+    SELECT EXISTS (
+        SELECT 1 FROM IssuedBooks
+        WHERE BookID = bid AND ReturnDate IS NULL
+    ) INTO status;
+    RETURN status;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Usage:
+SELECT Title, IsBookIssued(BookID) AS CurrentlyIssued
+FROM Books;
+============================
+VIEWS:
+View is a virtual table, data wont be stored , but can be retrieved.
+
+PURPOSE:
+Simplify queries, security,provide abstraction
+
+
+Views Practice – Library Example
+
+-- 1. Create a View: Books currently issued
+CREATE VIEW IssuedBooksView AS
+SELECT b.BookID, b.Title, m.Name AS IssuedBy, i.IssueDate
+FROM Books b
+JOIN IssuedBooks i ON b.BookID = i.BookID
+JOIN Members m ON i.MemberID = m.MemberID
+WHERE i.ReturnDate IS NULL;
+
+-- 2. Query the View
+SELECT * FROM IssuedBooksView;
+
+-- 3. Update the View (replace definition)
+CREATE OR REPLACE VIEW IssuedBooksView AS
+SELECT b.Title, m.Name AS IssuedBy, i.IssueDate, i.ReturnDate
+FROM Books b
+JOIN IssuedBooks i ON b.BookID = i.BookID
+JOIN Members m ON i.MemberID = m.MemberID;
+
+-- 4. Drop the View
+DROP VIEW IssuedBooksView;
+
+=========================
+
+
+
+-- Department table
+CREATE TABLE Department (
+    dept_id SERIAL PRIMARY KEY,
+    dept_name VARCHAR(50) NOT NULL
+);
+
+-- Employee table
+CREATE TABLE Employee (
+    emp_id SERIAL PRIMARY KEY,
+    emp_name VARCHAR(50) NOT NULL,
+    salary NUMERIC(10,2) NOT NULL,
+    dept_id INT REFERENCES Department(dept_id)
+);
+
+-- Project table
+CREATE TABLE Project (
+    proj_id SERIAL PRIMARY KEY,
+    proj_name VARCHAR(50) NOT NULL,
+    dept_id INT REFERENCES Department(dept_id)
+);
+
+-- Insert Departments
+INSERT INTO Department (dept_name) VALUES
+('IT'),
+('HR'),
+('Finance'),
+('Marketing');
+
+-- Insert Employees (10 records)
+INSERT INTO Employee (emp_name, salary, dept_id) VALUES
+('Alice', 60000, 1),   -- IT
+('Bob', 55000, 1),     -- IT
+('Charlie', 45000, 2), -- HR
+('Diana', 48000, 2),   -- HR
+('Ethan', 70000, 1),   -- IT
+('Fiona', 52000, 3),   -- Finance
+('George', 75000, 3),  -- Finance
+('Hannah', 47000, 4),  -- Marketing
+('Ian', 51000, 4),     -- Marketing
+('Julia', 80000, 1);   -- IT
+
+-- Insert Projects
+INSERT INTO Project (proj_name, dept_id) VALUES
+('Payroll System', 3),     -- Finance
+('Recruitment Portal', 2), -- HR
+('E-Commerce Platform', 1),-- IT
+('Ad Campaign', 4),        -- Marketing
+('Cloud Migration', 1);    -- IT
+
+-- Function to calculate bonus
+CREATE OR REPLACE FUNCTION calculate_bonus(emp_salary NUMERIC)
+RETURNS NUMERIC AS $$
+BEGIN
+    RETURN emp_salary * 0.10;
+END;
+$$ LANGUAGE plpgsql;
+
+-- View to show employees with their department names
+CREATE OR REPLACE VIEW emp_dept_view AS
+SELECT e.emp_id, e.emp_name, e.salary, d.dept_name
+FROM Employee e
+JOIN Department d ON e.dept_id = d.dept_id;
+
+
+-- 1. List employees whose salary is greater than the average salary. (Subquery)
+
+-- 2. Find departments that have more than 3 employees. (Subquery with GROUP BY)
+
+-- 3. Display employees who work in the department with the highest average salary. (Nested Subquery)
+
+-- 4. Write a query to calculate bonus for each employee using the calculate_bonus() function. (Function)
+
+-- 5. Show all employees along with their department names using emp_dept_view. (View)
+
+-- 6. Find employees who are not assigned to any project. (Subquery with NOT IN)
+
+-- 7. Display the total salary paid by each department. (Aggregate + JOIN)
+
+-- 8. Update salaries of employees in the 'IT' department by 5%. (Subquery in UPDATE)
+
+-- 9. Delete projects that belong to departments with no employees. (Subquery in DELETE)
+
+-- 10. List employees who earn more than the highest salary in the 'HR' department. (Correlated Subquery)
+
+
+
+select emp_name,salary from employee
+where salary >(select avg(salary) from employee);
+
+select d.dept_name from department d
+where d.dept_id in (select dept_id from employee group by dept_id having count(emp_name)>3);
+
+
+select e.emp_name, d.dept_name 
+from employee e join department d  on e.dept_id=d.dept_id
+where d.dept_id in 
+(select dept_id from employee 
+group by dept_id having avg(salary)=(select avg(salary) from employee 
+group by dept_id order by avg(salary) desc limit 1));
+
+
+select e.emp_name,calculate_bonus(e.salary) from employee e;
+
+
+select emp_name,dept_name from emp_dept_view;
+
+
+select e.emp_name from employee e where e.dept_id not in (select dept_id from project); 
+
+
+select d.dept_name,sum(e.salary) from department d join employee e on d.dept_id=e.dept_id group by d.dept_name;
+
+
+update employee set salary=salary+(salary*0.05) where dept_id =(select dept_id from department where dept_name='IT');
+
+
+delete from project where project.dept_id not in (select dept_id from employee);
+
+
+select e.emp_name from employee e where e.salary>(select max(e1.salary) from employee e1 join department d on d.dept_id=e1.dept_id where d.dept_name='HR');
